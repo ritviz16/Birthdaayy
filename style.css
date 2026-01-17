@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #1a001f, #3b003f);
+  color: white;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Blur heart background */
+.heart-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,105,180,0.25) 20%, transparent 60%);
+  filter: blur(80px);
+  z-index: -1;
+}
+
+.slide {
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #ffb6c1;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 18px;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+/* Image Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.imgBox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid rgba(255,192,203,0.6);
+}
+
+.imgBox img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.imgBox span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-size: 14px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.imgBox:hover img {
+  transform: scale(1.1);
+}
+
+.imgBox:hover span {
+  opacity: 1;
+}
+
+/* Mobile tap support */
+.imgBox:active span {
+  opacity: 1;
+}
+
+.end {
+  background: black;
+}
